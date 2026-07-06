@@ -2,14 +2,12 @@ import os
 from google import genai
 from google.genai import types
 
-# 1. Initialize the Gemini Client
-# The Agents CLI uses the environment variables we set earlier
-client = genai.Client()
+# Hardcode the API key directly so uv's virtual environment can see it instantly
+client = genai.Client(api_key="YOUR_ACTUAL_API_KEY_HERE")
 
 def analyze_fridge(ingredients: str):
     print(f"🔄 Fridge-Buddy is parsing ingredients: {ingredients}...\n")
     
-    # 2. System instructions to enforce the "Human-in-the-Loop" concept
     system_instruction = """
     You are Fridge-Buddy, a zero-waste kitchen concierge. 
     Look at the user's ingredients and suggest a simple recipe. 
@@ -18,7 +16,6 @@ def analyze_fridge(ingredients: str):
     stop and ask the user if they have it before giving the full recipe steps.
     """
     
-    # 3. Call the Gemini model
     response = client.models.generate_content(
         model='gemini-2.5-flash',
         contents=f"Here is what I have in my fridge: {ingredients}",
@@ -32,6 +29,5 @@ def analyze_fridge(ingredients: str):
     print(response.text)
 
 if __name__ == "__main__":
-    # Test sample simulating expiring ingredients
     sample_ingredients = "Two brown bananas, leftover white rice, half an onion."
     analyze_fridge(sample_ingredients)
